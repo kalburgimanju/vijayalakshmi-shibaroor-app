@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijayalakshmi Shibaroor - Investigative Journalist Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #0f3460;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #1a1a2e;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .profile-image {
+            width: 100%;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+        }
+
+        .profile-info h3 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .profile-info p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .news-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .news-card .source {
+            color: #e94560;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .news-card p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .news-card a {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .news-card a:hover {
+            color: #e94560;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .video-info p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .social-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #1877f2;
+        }
+
+        .social-card.youtube {
+            border-left-color: #ff0000;
+        }
+
+        .social-card.twitter {
+            border-left-color: #1da1f2;
+        }
+
+        .social-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-card ul {
+            list-style: none;
+        }
+
+        .social-card li {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .social-card li:last-child {
+            border-bottom: none;
+        }
+
+        .social-card a {
+            color: #0f3460;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+
+        .social-card a:hover {
+            color: #e94560;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .award-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .award-icon {
+            font-size: 2.5em;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .award-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .award-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #c73e54;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-newspaper"></i> Vijayalakshmi Shibaroor</h1>
+            <p>Investigative Journalist | Chief Editor, Vijaya Times | Social Activist</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#social">Social Media</a></li>
+                <li><a href="#awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="profile">
+        <div class="container">
+            <h2 class="section-title">Profile</h2>
+            <div class="profile-card">
+                <div class="profile-image">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h3>About Vijayalakshmi Shibaroor</h3>
+                    <p><strong>Born:</strong> April 3, 1979, Shibarooru near Mangalore, Karnataka</p>
+                    <p><strong>Occupation:</strong> Special Investigative Correspondent, Managing Director of Srishti Infotainment Pvt Ltd, Chief Editor of Vijaya Times</p>
+                    <p><strong>Education:</strong> Postgraduation in Mass Communication and Journalism from Mangalore University, LLB from Karnataka State Law University</p>
+                    <p><strong>Experience:</strong> Nearly 25 years in journalism across print and electronic media</p>
+                    <p><strong>Known For:</strong> Fearless investigative reporting, exposing corruption, social activism</p>
+                    <p><strong>Program:</strong> Producer of "Cover Story" - an investigative program that has completed over 550 episodes exposing scams like lottery scams, betting scams, play home scams, water scams, Anganwadi scams, food scams, illegal mining, sand mafia, and more.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">News & Articles</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="source">Daijiworld</div>
+                    <h3>Journalist attacked by mob for reporting on illegal slaughterhouse</h3>
+                    <p>Senior journalist Vijayalakshmi Shibaroor was allegedly threatened and physically assaulted by a violent mob while reporting on illegal slaughterhouses in Hassan district, Karnataka.</p>
+                    <a href="https://www.ifj.org/media-centre/news/detail/article/india-journalist-attacked-by-mob-for-reporting-on-illegal-slaughterhouse" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Daijiworld</div>
+                    <h3>Mangaluru: Students should question - Vijayalaxmi Shibaroor</h3>
+                    <p>Renowned journalist Vijayalaxmi Shibaroor was felicitated with Person of the Year-2023 award by BSWT and urged students to question authority and be aware of social issues.</p>
+                    <a href="https://daijiworld.com/news/newsDisplay?newsID=1154206" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Mangalorean</div>
+                    <h3>Vijayalakshmi Shibaroor receives Journalism award</h3>
+                    <p>Famous TV journalist Vijayalakshmi Shibaroor was awarded the Vaddarse Raghurama Shetty Journalism award for her outstanding contributions to investigative journalism.</p>
+                    <a href="https://www.mangalorean.com/vijayalakshmi-shibaroor-vaddarse-award/" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Daijiworld</div>
+                    <h3>Investigative journalist honoured with Environment Journalism Award</h3>
+                    <p>Vijayalakshmi Shibarur was conferred the Environment Journalism Award for 2017-23 in recognition of her outstanding contribution to environmental journalism.</p>
+                    <a href="https://daijiworld.com/index.php/news/newsDisplay?newsID=1293018" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Mangalorean</div>
+                    <h3>Selected for Panchavarna Rajyotsava Award</h3>
+                    <p>Vijayalakshmi Shibaroor selected for the prestigious Panchavarna Rajyotsava Award in recognition of her remarkable contributions to Kannada journalism.</p>
+                    <a href="https://www.mangalorean.com/vijaya-lakshmi-shibaroor-selected-for-panhcavarna-rajyotsava-award/" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Wikipedia</div>
+                    <h3>Vijayalakshmi Shibaroor - Wikipedia</h3>
+                    <p>Comprehensive biography of Vijayalakshmi Shibaroor, detailing her career, investigative work, and impact on Kannada journalism.</p>
+                    <a href="https://en.wikipedia.org/wiki/Vijayalakshmi_Shibaroor" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">Daijiworld</div>
+                    <h3>Dubai: KJG meets, honours Vijayalakshmi Shibaroor</h3>
+                    <p>Karnataka Journalists Group in Dubai honoured the fearless investigative reporter Vijayalakshmi Shibaroor for her brave work in exposing criminals.</p>
+                    <a href="https://daijiworld.com/news/newsDisplay?newsID=368684" target="_blank">Read More</a>
+                </div>
+                <div class="news-card">
+                    <div class="source">The Interview Portal</div>
+                    <h3>'Threats are a daily part of my life' - Investigative Reporter Interview</h3>
+                    <p>Exclusive interview with Vijayalakshmi Shibaroor about her risky career in investigative journalism and the threats she faces daily.</p>
+                    <a href="https://theinterviewportal.com/2017/06/29/investigative-reporter-interview/" target="_blank">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <div class="container">
+            <h2 class="section-title">Videos</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/hnicEvU-NVc" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Sand Mafia Rampant Across State</h3>
+                        <p>Investigative report on illegal mining in riverbeds and government lands across Karnataka.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/XLRaSxk8_uM" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Namma Vijaya News - Police Attack</h3>
+                        <p>Coverage of police personnel being attacked during a situation investigation.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/oYbAge7fv6I" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Mega Waste Management Scam Alleged</h3>
+                        <p>Investigation into alleged waste management scam involving political parties in Karnataka.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/GdGDTYr9vSg" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Dharmasthala Case Investigation</h3>
+                        <p>SIT investigation reveals shocking information in the Dharmasthala case.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Social Media & Links</h2>
+            <div class="social-grid">
+                <div class="social-card youtube">
+                    <h3><i class="fab fa-youtube"></i> YouTube - Vijaya Times</h3>
+                    <ul>
+                        <li><a href="https://www.youtube.com/watch?v=g3dnbbxy" target="_blank">Sting operation at APMC Udupi by Vijayalakshmi Shibaroor</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=hnicEvU-NVc" target="_blank">Sand Mafia Rampant Across State</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=XLRaSxk8_uM" target="_blank">Namma Vijaya News - Police Attack</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=oYbAge7fv6I" target="_blank">Mega Waste Management Scam</a></li>
+                    </ul>
+                </div>
+                <div class="social-card">
+                    <h3><i class="fab fa-facebook"></i> Facebook</h3>
+                    <ul>
+                        <li><a href="https://www.facebook.com/NewzzDeskannada1/posts/vijayalakshmi-shibarur-an-indian-investigative-journalist-for-her-courageous-rep/1232596868970147/" target="_blank">Vijayalakshmi Shibarur - Courageous Reporting on Sand Mafia</a></li>
+                        <li><a href="https://www.linkedin.com/in/vijayalakshmi-shibaruru-033ba921a" target="_blank">LinkedIn Profile</a></li>
+                    </ul>
+                </div>
+                <div class="social-card">
+                    <h3><i class="fas fa-globe"></i> Official Website</h3>
+                    <ul>
+                        <li><a href="http://www.srishtiinfotainment.in/" target="_blank">Srishti Infotainment Pvt. Ltd.</a></li>
+                        <li><a href="https://vijayatimes.com/author/vijayalakshmi/" target="_blank">Vijaya Times - Author Page</a></li>
+                        <li><a href="https://www.linkedin.com/company/vijayatimes" target="_blank">Vijaya Times LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div class="social-card twitter">
+                    <h3><i class="fab fa-twitter"></i> News Coverage</h3>
+                    <ul>
+                        <li><a href="https://www.ifj.org/media-centre/news/detail/article/india-journalist-attacked-by-mob-for-reporting-on-illegal-slaughterhouse" target="_blank">IFJ - International Federation of Journalists</a></li>
+                        <li><a href="https://daijiworld.com/news/newsDisplay?newsID=1154206" target="_blank">Daijiworld - Person of the Year 2023</a></li>
+                        <li><a href="https://www.nammabengaluruawards.org/portfolio/smt-vijayalakshmi-shibaroor/" target="_blank">Namma Bengaluru Awards</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <div class="container">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Panchavarna Rajyotsava Award</h3>
+                    <p>2025 - Prestigious state-level award for contributions to Kannada journalism</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-medal"></i></div>
+                    <h3>Environment Journalism Award</h3>
+                    <p>2017-23 - Conferred by Karnataka Government for outstanding environmental journalism</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-award"></i></div>
+                    <h3>Person of the Year 2023</h3>
+                    <p>Conferred by BSWT (Bangalore Society of Working Journalists) for social concern</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-star"></i></div>
+                    <h3>Vaddarse Raghurama Shetty Award</h3>
+                    <p>Journalism award instituted by Brahmavar zone Journalists' Union</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Karnataka Media Academy Award</h3>
+                    <p>2010-11 - State-level recognition for excellence in journalism</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Madhyam Ratna</h3>
+                    <p>2011-12 - Prestigious media award for outstanding journalistic work</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Bangalore Ratna</h3>
+                    <p>2012-13 - City's highest civilian honor for contributions to media</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Namma Bangalore Award</h3>
+                    <p>2014-15 - Recognition for service to the city through journalism</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Vijayalakshmi Shibaroor - Investigative Journalist Hub</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Aggregating news, videos, and updates from YouTube, Facebook, articles, and news sources</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
